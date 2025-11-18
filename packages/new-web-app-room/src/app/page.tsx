@@ -44,20 +44,20 @@ export default function TodoApp() {
   const totalCount = todos.length;
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-purple-900 via-blue-900 to-indigo-900 p-4">
+    <div className="min-h-screen bg-white p-4">
       <div className="max-w-2xl mx-auto pt-8">
         {/* Header */}
         <div className="text-center mb-8">
-          <h1 className="text-4xl md:text-5xl font-bold text-white mb-2">
+          <h1 className="text-4xl md:text-5xl font-bold text-gray-800 mb-2">
             My Todo List
           </h1>
-          <p className="text-purple-200 text-lg">
+          <p className="text-gray-600 text-lg">
             Stay organized and get things done
           </p>
         </div>
 
         {/* Add Todo Input */}
-        <div className="bg-white/10 backdrop-blur-lg rounded-2xl p-6 mb-6 border border-white/20">
+        <div className="bg-gray-50 rounded-2xl p-6 mb-6 border border-gray-200">
           <div className="flex gap-3">
             <input
               type="text"
@@ -65,7 +65,7 @@ export default function TodoApp() {
               onChange={(e) => setInputText(e.target.value)}
               onKeyPress={handleKeyPress}
               placeholder="What needs to be done?"
-              className="flex-1 bg-white/20 border border-white/30 rounded-xl px-4 py-3 text-white placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-purple-400 focus:border-transparent"
+              className="flex-1 bg-white border border-gray-300 rounded-xl px-4 py-3 text-gray-800 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-purple-400 focus:border-transparent"
             />
             <button
               onClick={addTodo}
@@ -81,18 +81,18 @@ export default function TodoApp() {
 
         {/* Stats */}
         {totalCount > 0 && (
-          <div className="bg-white/10 backdrop-blur-lg rounded-2xl p-4 mb-6 border border-white/20">
-            <div className="flex justify-between items-center text-white">
+          <div className="bg-gray-50 rounded-2xl p-4 mb-6 border border-gray-200">
+            <div className="flex justify-between items-center text-gray-800">
               <span className="text-sm font-medium">
                 {completedCount} of {totalCount} completed
               </span>
               <div className="flex gap-4 text-sm">
-                <span className="text-green-300">✓ {completedCount} done</span>
-                <span className="text-yellow-300">⏳ {totalCount - completedCount} pending</span>
+                <span className="text-green-600">✓ {completedCount} done</span>
+                <span className="text-orange-600">⏳ {totalCount - completedCount} pending</span>
               </div>
             </div>
             {totalCount > 0 && (
-              <div className="mt-3 bg-white/20 rounded-full h-2">
+              <div className="mt-3 bg-gray-200 rounded-full h-2">
                 <div 
                   className="bg-gradient-to-r from-green-400 to-purple-500 h-2 rounded-full transition-all duration-300"
                   style={{ width: `${(completedCount / totalCount) * 100}%` }}
@@ -105,16 +105,16 @@ export default function TodoApp() {
         {/* Todo List */}
         <div className="space-y-3">
           {todos.length === 0 ? (
-            <div className="bg-white/10 backdrop-blur-lg rounded-2xl p-8 border border-white/20 text-center">
+            <div className="bg-gray-50 rounded-2xl p-8 border border-gray-200 text-center">
               <div className="text-6xl mb-4">📝</div>
-              <p className="text-white/70 text-lg">No todos yet!</p>
-              <p className="text-white/50 text-sm mt-2">Add your first task above to get started</p>
+              <p className="text-gray-600 text-lg">No todos yet!</p>
+              <p className="text-gray-500 text-sm mt-2">Add your first task above to get started</p>
             </div>
           ) : (
             todos.map((todo) => (
               <div
                 key={todo.id}
-                className={`bg-white/10 backdrop-blur-lg rounded-2xl p-4 border border-white/20 transition-all duration-200 hover:bg-white/15 ${
+                className={`bg-gray-50 rounded-2xl p-4 border border-gray-200 transition-all duration-200 hover:bg-gray-100 ${
                   todo.completed ? 'opacity-75' : ''
                 }`}
               >
@@ -124,7 +124,7 @@ export default function TodoApp() {
                     className={`w-6 h-6 rounded-full border-2 flex items-center justify-center transition-all duration-200 ${
                       todo.completed
                         ? 'bg-green-500 border-green-500 text-white'
-                        : 'border-white/40 hover:border-purple-400'
+                        : 'border-gray-400 hover:border-purple-400'
                     }`}
                   >
                     {todo.completed && (
@@ -135,8 +135,8 @@ export default function TodoApp() {
                   </button>
                   
                   <span
-                    className={`flex-1 text-white transition-all duration-200 ${
-                      todo.completed ? 'line-through text-white/60' : ''
+                    className={`flex-1 text-gray-800 transition-all duration-200 ${
+                      todo.completed ? 'line-through text-gray-500' : ''
                     }`}
                   >
                     {todo.text}
@@ -158,7 +158,7 @@ export default function TodoApp() {
 
         {/* Footer */}
         <div className="text-center mt-12 pb-8">
-          <p className="text-white/40 text-sm">
+          <p className="text-gray-400 text-sm">
             Built with ❤️ for productivity
           </p>
         </div>
@@ -166,4 +166,16 @@ export default function TodoApp() {
     </div>
   );
 }
+
+
+
+
+
+
+
+
+
+
+
+
 
